@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T02:54:12.728Z",
+  "generatedAt": "2026-12-16T09:29:04.784Z",
   "infoCheckedAt": "2026-10-19",
   "holidays": {
     "2026-12-25": "기독탄신일",
@@ -499,16 +499,16 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-16T02:54:10.626Z",
+      "updatedAt": "2026-12-16T09:29:00.639Z",
       "error": null,
       "weekImage": {
-        "src": "data/dorm6-week.jpg?v=229",
-        "idx": "229",
-        "title": "제주대 학생생활관 6호관 식당 12월 3주차 주간식단표",
-        "postedAt": "2026-12-10",
-        "start": "2026-12-14",
-        "end": "2026-12-20",
-        "postUrl": "https://ibfood8.cafe24.com/default/02/01.php?com_board_basic=read_form&com_board_idx=229&com_board_id=5"
+        "src": "data/dorm6-week.jpg?v=230",
+        "idx": "230",
+        "title": "제주대 학생생활관 6호관 식당 12월 4주차 주간식단표",
+        "postedAt": "2026-12-16",
+        "start": "2026-12-21",
+        "end": "2026-12-27",
+        "postUrl": "https://ibfood8.cafe24.com/default/02/01.php?com_board_basic=read_form&com_board_idx=230&com_board_id=5"
       }
     },
     {
@@ -825,7 +825,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-16T02:54:11.880Z",
+      "updatedAt": "2026-12-16T09:29:03.341Z",
       "error": null
     },
     {
@@ -1021,7 +1021,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-16T02:54:12.728Z",
+      "updatedAt": "2026-12-16T09:29:04.784Z",
       "error": null
     }
   ]
