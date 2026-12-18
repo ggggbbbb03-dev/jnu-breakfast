@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T05:30:21.238Z",
+  "generatedAt": "2026-12-18T05:34:53.773Z",
   "infoCheckedAt": "2026-10-19",
   "holidays": {
     "2026-12-25": "기독탄신일",
@@ -499,7 +499,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-18T05:27:00.518Z",
+      "updatedAt": "2026-12-18T05:31:38.076Z",
       "error": null,
       "weekImage": {
         "src": "data/dorm6-week.jpg?v=230",
@@ -511,8 +511,313 @@
         "postUrl": "https://ibfood8.cafe24.com/default/02/01.php?com_board_basic=read_form&com_board_idx=230&com_board_id=5",
         "read": {
           "idx": "230",
-          "at": "2026-12-18T05:24:01.574Z",
-          "error": "HTTP 503 UNAVAILABLE"
+          "model": "gemini-3.8-flash",
+          "at": "2026-12-18T05:31:38.920Z",
+          "days": [
+            {
+              "date": "2026-12-21",
+              "weekday": "월",
+              "meals": [
+                {
+                  "name": "조식(간편식)",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2027년 천원의아침밥 사업 운영 전까지 조식은 일반식만 운영 (6,000원)"
+                },
+                {
+                  "name": "조식(일반식)",
+                  "items": [
+                    "백미밥",
+                    "돈순두부찌개",
+                    "오징어까스*타르타르s",
+                    "볼어묵감자조림",
+                    "배추김치",
+                    "그린샐러드&드레싱",
+                    "식빵&잼",
+                    "시리얼&우유"
+                  ],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": false
+                },
+                {
+                  "name": "중식",
+                  "items": [
+                    "흑돈폭찹스테이크",
+                    "크림스프",
+                    "추가밥",
+                    "샐러드파스타",
+                    "수제마늘빵",
+                    "배추김치",
+                    "자몽주스"
+                  ],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": false
+                },
+                {
+                  "name": "석식",
+                  "items": [
+                    "백미밥",
+                    "해물짬뽕만두국",
+                    "김치피자탕수육",
+                    "짜장떡볶이",
+                    "단무지",
+                    "요구르트",
+                    "그린샐러드&드레싱"
+                  ],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": false
+                }
+              ]
+            },
+            {
+              "date": "2026-12-22",
+              "weekday": "화",
+              "meals": [
+                {
+                  "name": "조식(간편식)",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2027년 천원의아침밥 사업 운영 전까지 조식은 일반식만 운영 (6,000원)"
+                },
+                {
+                  "name": "조식(일반식)",
+                  "items": [
+                    "백미밥",
+                    "청양콩나물국",
+                    "묵은지두루치기",
+                    "야채계란찜",
+                    "브로콜리*초장",
+                    "그린샐러드&드레싱",
+                    "식빵&잼",
+                    "시리얼&우유"
+                  ],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": false
+                },
+                {
+                  "name": "중식",
+                  "items": [
+                    "백미밥",
+                    "맑은미역국",
+                    "고추장로제찜닭",
+                    "깻잎감자채전",
+                    "고추양파지",
+                    "배추김치",
+                    "그린샐러드&드레싱"
+                  ],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": false
+                },
+                {
+                  "name": "석식",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                }
+              ]
+            },
+            {
+              "date": "2026-12-23",
+              "weekday": "수",
+              "meals": [
+                {
+                  "name": "조식(간편식)",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                },
+                {
+                  "name": "조식(일반식)",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                },
+                {
+                  "name": "중식",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                },
+                {
+                  "name": "석식",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                }
+              ]
+            },
+            {
+              "date": "2026-12-24",
+              "weekday": "목",
+              "meals": [
+                {
+                  "name": "조식(간편식)",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                },
+                {
+                  "name": "조식(일반식)",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                },
+                {
+                  "name": "중식",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                },
+                {
+                  "name": "석식",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                }
+              ]
+            },
+            {
+              "date": "2026-12-25",
+              "weekday": "금",
+              "meals": [
+                {
+                  "name": "조식(간편식)",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                },
+                {
+                  "name": "조식(일반식)",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                },
+                {
+                  "name": "중식",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                },
+                {
+                  "name": "석식",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                }
+              ]
+            },
+            {
+              "date": "2026-12-26",
+              "weekday": "토",
+              "meals": [
+                {
+                  "name": "조식(간편식)",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                },
+                {
+                  "name": "조식(일반식)",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                },
+                {
+                  "name": "중식",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                },
+                {
+                  "name": "석식",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                }
+              ]
+            },
+            {
+              "date": "2026-12-27",
+              "weekday": "일",
+              "meals": [
+                {
+                  "name": "조식(간편식)",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                },
+                {
+                  "name": "조식(일반식)",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                },
+                {
+                  "name": "중식",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                },
+                {
+                  "name": "석식",
+                  "items": [],
+                  "cheonwon": false,
+                  "limit": null,
+                  "closed": true,
+                  "note": "2학기도 고생많았어요! 12월 28일에 만나요♡ MERRY CHRISTMAS"
+                }
+              ]
+            }
+          ]
         }
       }
     },
@@ -782,7 +1087,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-18T05:30:20.033Z",
+      "updatedAt": "2026-12-18T05:34:53.080Z",
       "error": null
     },
     {
@@ -949,7 +1254,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-18T05:30:21.238Z",
+      "updatedAt": "2026-12-18T05:34:53.773Z",
       "error": null
     }
   ]
