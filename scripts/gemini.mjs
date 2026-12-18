@@ -105,29 +105,47 @@ async function call(url, init, attempts = 3) {
   throw lastError;
 }
 
-// 'gemini-2.5-flash' 처럼 정식 이름의 flash 모델 중 버전이 가장 높은 것
-export function pickModel(models) {
-  const found = models
+// 'gemini-2.5-flash' 처럼 정식 이름의 flash 모델을 버전이 높은 것부터 (lite·preview 등은 뺀다)
+export function rankModels(models) {
+  return models
     .filter((m) => (m.supportedGenerationMethods ?? []).includes('generateContent'))
     .map((m) => m.name.replace(/^models\//, ''))
     .map((name) => ({ name, version: name.match(/^gemini-(\d+(?:\.\d+)?)-flash$/)?.[1] }))
     .filter((m) => m.version)
-    .sort((a, b) => Number(b.version) - Number(a.version));
-  return found[0]?.name ?? null;
+    .sort((a, b) => Number(b.version) - Number(a.version))
+    .map((m) => m.name);
 }
 
-async function chooseModel(key) {
-  if (process.env.GEMINI_MODEL) return process.env.GEMINI_MODEL;
+export function pickModel(models) {
+  return rankModels(models)[0] ?? null;
+}
+
+// 쓸 모델 후보. GEMINI_MODEL 이 있으면 그것만, 없으면 최신 flash 부터 두 개까지 (하나가 붐비면 다음 것)
+async function chooseModels(key) {
+  if (process.env.GEMINI_MODEL) return [process.env.GEMINI_MODEL];
   const body = await call(`${API}/models?pageSize=1000`, { headers: { 'x-goog-api-key': key } });
-  const model = pickModel(body.models ?? []);
-  if (!model) throw new Error('쓸 수 있는 gemini-N-flash 모델이 없습니다 (GEMINI_MODEL 로 직접 정해 주세요)');
-  return model;
+  const models = rankModels(body.models ?? []).slice(0, 2);
+  if (!models.length) throw new Error('쓸 수 있는 gemini-N-flash 모델이 없습니다 (GEMINI_MODEL 로 직접 정해 주세요)');
+  return models;
 }
 
 // image: jpg 바이트, week: { start, end }. 돌려주는 값: { model, days }
 export async function readWeekImage(image, week, key = process.env.GEMINI_API_KEY) {
   if (!key) throw new Error('GEMINI_API_KEY 가 없습니다');
-  const model = await chooseModel(key);
+  const errors = [];
+  for (const model of await chooseModels(key)) {
+    try {
+      return { model, days: await readWith(model, image, week, key) };
+    } catch (err) {
+      errors.push(`${model}: ${err.message}`);
+      // 붐빔(429·503)일 때만 다음 모델로. 응답 내용이 이상한 경우는 다른 모델로 덮지 않는다
+      if (!/HTTP (429|5\d\d)/.test(err.message)) break;
+    }
+  }
+  throw new Error(errors.join(' / '));
+}
+
+async function readWith(model, image, week, key) {
   const body = await call(`${API}/models/${encodeURIComponent(model)}:generateContent`, {
     method: 'POST',
     headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
@@ -143,5 +161,5 @@ export async function readWeekImage(image, week, key = process.env.GEMINI_API_KE
   });
   const text = (body.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('');
   if (!text) throw new Error(`빈 응답 (${body.candidates?.[0]?.finishReason ?? body.promptFeedback?.blockReason ?? '이유 모름'})`);
-  return { model, days: toDays(JSON.parse(text), week) };
+  return toDays(JSON.parse(text), week);
 }
