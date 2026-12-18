@@ -131,8 +131,7 @@ function statusOf(range, date) {
   return { cls: 'done', text: '마감' };
 }
 
-// 어제부터 식단이 올라온 날짜들 + 오늘 (밤에는 내일도).
-// 1호관 인스타그램 피드에는 지난 글이 남아 있어, 지난 날짜는 어제까지만 보여 준다.
+// 어제부터 식단이 올라온 날짜들 + 오늘 (밤에는 내일도). 지난 날짜는 어제까지만 보여 준다.
 function allDates(data) {
   const today = kstNow().date;
   const from = prevDay(today);
@@ -165,8 +164,13 @@ function pickDefaultMeal() {
   return MEALS.find((m) => minutes < m.until).id;
 }
 
+// 학교 페이지 식단이 먼저, 없으면 주간식단표 그림을 AI로 읽은 식단 (fromImage 표시)
 function dayOf(cafe, date) {
-  return cafe.days.find((d) => d.date === date) ?? null;
+  const day = cafe.days.find((d) => d.date === date);
+  if (day) return day;
+  const image = weekImageFor(cafe, date);
+  const read = image?.read?.days?.find((d) => d.date === date);
+  return read ? { ...read, fromImage: true } : null;
 }
 
 function mealsFor(cafe, date, mealId) {
@@ -277,28 +281,15 @@ function cafeCard(cafe, meals) {
       );
     }),
     cafe.error && el('p', { class: 'warn' }, `최근 갱신 실패 — ${formatTime(cafe.updatedAt)} 기준 식단입니다.`),
-    cafe.live && linkRow(sourceLinks(cafe)),
+    dayOf(cafe, state.date)?.fromImage && imageNote(cafe.weekImage),
   );
 }
 
-// 1호관 원본 링크: 아침은 이번 주 아침밥 글, 점심·저녁은 푸드코트(인스타그램 피드) 페이지
-function sourceLinks(cafe) {
-  const insta = (cafe.links ?? []).filter((l) => /instagram/.test(l.href));
-  if (state.meal === 'breakfast') {
-    return [{ label: '아침밥 원본', href: cafe.breakfastSource ?? 'https://chefskiss.co.kr/morning' }, ...insta];
-  }
-  return [{ label: '푸드코트 원본', href: 'https://chefskiss.co.kr/foodcourt' }, ...insta];
-}
-
-// 1호관처럼 업체 사이트에서 따로 받는 식당: 메뉴가 아직 없을 때 안내 카드
-function pendingCard(cafe) {
-  const text = state.meal === 'breakfast'
-    ? '이 날 아침밥 식단이 아직 올라오지 않았어요.'
-    : '점심·저녁 메뉴는 보통 점심시간 무렵 인스타그램에 올라와요.';
-  return el('article', { class: 'card muted' },
-    cardHead(cafe),
-    el('p', { class: 'note' }, text),
-    linkRow(sourceLinks(cafe)),
+// 그림을 AI로 읽은 메뉴는 틀릴 수 있어 원본 그림을 함께 건넨다
+function imageNote(image) {
+  return el('div', {},
+    el('p', { class: 'note' }, '식당이 올린 주간식단표 그림을 AI로 읽은 메뉴예요. 틀릴 수 있으니 원본 그림도 확인하세요.'),
+    linkRow([{ label: '식단표 그림', href: image.src }, { label: '원본 글', href: image.postUrl }]),
   );
 }
 
@@ -337,7 +328,6 @@ function plan(mealId) {
     if (holiday && cafe.closedOnHolidays) closed.push(`${cafe.name}(공휴일 휴무)`);
     else if (meals.some((m) => !m.closed)) shown.push({ cafe, meals });
     else if (!meals.length && weekImageFor(cafe, state.date) && runsOn(cafe, mealId, state.date)) shown.push({ cafe, image: true });
-    else if (cafe.id === 'dorm1' && runsOn(cafe, mealId, state.date) && state.date >= kstNow().date) shown.push({ cafe, pending: true });
     else if (runsOn(cafe, mealId, state.date) || meals.length) closed.push(cafe.name);
   }
   return { shown, closed };
@@ -345,7 +335,7 @@ function plan(mealId) {
 
 function renderMain() {
   const { shown, closed } = plan(state.meal);
-  const cards = shown.map((s) => (s.pending ? pendingCard(s.cafe) : s.image ? weekImageCard(s.cafe) : cafeCard(s.cafe, s.meals)));
+  const cards = shown.map((s) => (s.image ? weekImageCard(s.cafe) : cafeCard(s.cafe, s.meals)));
   const holiday = holidayOf(state.date);
 
   const children = [];
@@ -443,13 +433,13 @@ function renderInfo() {
     el('ul', {}, cafe.hours.map((h) => el('li', {}, h))),
     cafe.cheonwon && el('p', {}, `천원의 아침밥: ${cafe.cheonwon.hours} · ${cafe.cheonwon.price}`),
     el('p', {}, `${cafe.location} · `,
-      el('a', { href: cafe.id === 'dorm1' ? 'https://chefskiss.co.kr/foodcourt' : cafe.url, target: '_blank', rel: 'noopener' }, '원본 식단 ↗')),
+      el('a', { href: cafe.url, target: '_blank', rel: 'noopener' }, '원본 식단 ↗')),
   )));
 
   $('foot').replaceChildren(
     FEEDBACK_URL && el('a', { class: 'feedback', href: FEEDBACK_URL, target: '_blank', rel: 'noopener' }, '💬 의견 보내기 · 틀린 메뉴 제보'),
     el('p', {}, `식단 마지막 변경 ${formatTime(state.data.generatedAt)} · 운영 정보 확인일 ${state.data.infoCheckedAt}`),
-    el('p', {}, '제주대학교 홈페이지와 쉐프스키스(1호관) 사이트의 식단을 자동으로 모은 비공식 페이지입니다. 메뉴는 식당 사정에 따라 바뀔 수 있고, 공휴일 휴무는 반영되지 않습니다.'),
+    el('p', {}, '제주대학교 홈페이지와 6호관 식당(아이비푸드) 게시판의 식단을 자동으로 모은 비공식 페이지입니다. 메뉴는 식당 사정에 따라 바뀔 수 있고, 공휴일 휴무는 반영되지 않습니다.'),
   );
 }
 
@@ -480,53 +470,8 @@ async function main() {
   renderGym();
   renderInfo();
   $('order-reset').onclick = resetOrder;
-  loadDorm1();
   // 운영 상태 표시를 1분마다 새로 고친다
   setInterval(() => { renderNow(); renderMain(); renderGym(); }, 60_000);
-}
-
-// 1호관 메뉴는 해외 접속이 막힌 업체 사이트에 있어, 서울 리전 함수로 따로 받는다.
-//   /api/dorm1        천원의 아침밥 (일반식·간편식)
-//   /api/dorm1-meals  점심·저녁 (인스타그램 피드)
-// 실패하면 menus.json 에 있는 값(직접 입력분)을 그대로 쓴다.
-async function getJson(url) {
-  try {
-    const res = await fetch(url);
-    return res.ok ? await res.json() : null;
-  } catch {
-    return null; // 함수가 없거나(로컬 실행) 실패하면 조용히 넘어간다
-  }
-}
-
-function mergeDays(byDate, days, replace) {
-  for (const day of days) {
-    const target = byDate.get(day.date) ?? { date: day.date, weekday: day.weekday, meals: [] };
-    target.meals = target.meals.filter((m) => !replace(m, day)).concat(day.meals);
-    byDate.set(day.date, target);
-  }
-}
-
-async function loadDorm1() {
-  const cafe = state.data.cafeterias.find((c) => c.id === 'dorm1');
-  if (!cafe) return;
-  const [breakfast, meals] = await Promise.all([getJson('api/dorm1'), getJson('api/dorm1-meals')]);
-  if (!breakfast?.days?.length && !meals?.days?.length) return;
-
-  const byDate = new Map(cafe.days.map((d) => [d.date, d]));
-  if (breakfast?.days?.length) {
-    mergeDays(byDate, breakfast.days, (m) => /조식/.test(m.name));
-    cafe.breakfastSource = breakfast.source;
-  }
-  if (meals?.days?.length) {
-    mergeDays(byDate, meals.days, (m, day) => day.meals.some((x) => x.name === m.name));
-  }
-  cafe.live = true;
-  cafe.days = [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
-
-  const keep = state.date;
-  const dates = allDates(state.data);
-  state.date = dates.includes(keep) ? keep : pickDefaultDate(dates);
-  render();
 }
 
 /* 앱 설치 (홈 화면에 추가) */

@@ -7,10 +7,6 @@ on:
     - cron: '7 2 * * *'
     - cron: '7 7 * * *'
   workflow_dispatch:
-  # 1호관 메뉴 파일을 고치면 바로 반영
-  push:
-    branches: [main]
-    paths: ['manual/**']
 
 permissions:
   contents: write
@@ -30,6 +26,10 @@ jobs:
           node-version: 22
       - run: npm test
       - run: npm run scrape
+        env:
+          # 6호관 주간식단표 그림을 글자 메뉴로 읽는 데 쓴다. 없으면 그림만 보여 준다.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
       - name: 바뀐 메뉴가 있으면 커밋
         run: |
           # generatedAt 만 바뀐 경우는 커밋하지 않는다 (불필요한 재배포 방지)
@@ -43,6 +43,6 @@ jobs:
           git add public/data/menus.json public/data/dorm6-week.jpg
           git commit -m "식단 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
           git push
-      # 수집이 멈췄거나 1호관 함수가 고장 나면 여기서 실패해 메일 알림이 간다
+      # 수집이 멈추면 여기서 실패해 메일 알림이 간다
       - name: 상태 점검
         run: npm run check

@@ -1,4 +1,5 @@
 // 학교 식단 페이지를 읽어 public/data/menus.json 을 새로 쓴다.
+// 6호관은 업체 게시판의 주간식단표 그림도 받아, GEMINI_API_KEY 가 있으면 그림 속 메뉴를 글자로 읽어 둔다.
 // 실행: npm run scrape
 //
 // 학교 서버가 중간 인증서(Sectigo DV R36)를 보내지 않아 기본 설정으로는 TLS 검증이 실패한다.
@@ -9,7 +10,7 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cafeterias, CHECKED_AT } from './cafeterias.mjs';
 import { parseMenuPage, kstToday } from './parse.mjs';
-import { parseManual } from './manual.mjs';
+import { readWeekImage } from './gemini.mjs';
 import { holidays, HOLIDAYS_CHECKED_AT } from './holidays.mjs';
 import { IBFOOD_BOARD, IBFOOD_ORIGIN, decodeIbfood, parseIbList, parseIbPostImage, weekAfter } from './ibfood.mjs';
 
@@ -61,6 +62,24 @@ async function fetchWeekImage(previous) {
   return { src: `data/dorm6-week.jpg?v=${latest.idx}`, idx: latest.idx, title: latest.title, postedAt: latest.date, start, end, postUrl };
 }
 
+// 주간식단표 그림 속 메뉴를 Gemini 로 읽는다. 같은 그림(idx)을 이미 읽었으면 다시 부르지 않는다.
+// 실패하면 { error } 만 남기고, 화면은 그림을 그대로 보여 준다. 다음 수집 때 다시 시도한다.
+async function readImageMenu(image, old) {
+  if (old?.read?.days && old.read.idx === image.idx) return old.read;
+  if (!process.env.GEMINI_API_KEY) return null;
+  const at = new Date().toISOString();
+  try {
+    const { model, days } = await readWeekImage(await readFile(WEEK_IMAGE), image);
+    console.log(`[주간식단표] ${model} 로 ${days.length}일치 읽음`);
+    return { idx: image.idx, model, at, days };
+  } catch (err) {
+    console.error(`[주간식단표] 그림 읽기 실패: ${err.message}`);
+    // 같은 실패가 반복되면 시각을 그대로 둬서 menus.json 이 매번 바뀌지(커밋되지) 않게 한다
+    if (old?.read?.idx === image.idx && old.read.error === err.message) return old.read;
+    return { idx: image.idx, at, error: err.message };
+  }
+}
+
 async function readPrevious() {
   try {
     return JSON.parse(await readFile(OUT, 'utf8'));
@@ -75,7 +94,7 @@ const results = [];
 let failures = 0;
 
 for (const cafe of cafeterias) {
-  const { scrape, manual, weekImage, ...info } = cafe;
+  const { scrape, weekImage, ...info } = cafe;
   const entry = { ...info, days: [], updatedAt: null, error: null };
   if (scrape) {
     try {
@@ -93,23 +112,6 @@ for (const cafe of cafeterias) {
       console.error(`[${cafe.id}] ${err.message}`);
     }
   }
-  if (manual) {
-    try {
-      const path = fileURLToPath(new URL(`../${manual}`, import.meta.url));
-      const { days, errors } = parseManual(await readFile(path, 'utf8'), today);
-      entry.days = days;
-      entry.manual = true;
-      if (errors.length) {
-        entry.error = errors.join(' / ');
-        console.error(`[${cafe.id}] ${entry.error}`);
-      }
-    } catch (err) {
-      if (err.code !== 'ENOENT') {
-        entry.error = `${manual}: ${err.message}`;
-        console.error(`[${cafe.id}] ${entry.error}`);
-      }
-    }
-  }
   if (weekImage) {
     const old = previous?.cafeterias?.find((c) => c.id === cafe.id)?.weekImage ?? null;
     try {
@@ -119,6 +121,7 @@ for (const cafe of cafeterias) {
       entry.weekImage = old;
       console.error(`[${cafe.id}] 주간식단표 그림: ${err.message}`);
     }
+    if (entry.weekImage) entry.weekImage = { ...entry.weekImage, read: await readImageMenu(entry.weekImage, old) };
   }
   results.push(entry);
   console.log(`[${cafe.id}] ${entry.days.length}일치${entry.error ? ' (이전 데이터 유지)' : ''}`);

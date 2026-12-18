@@ -17,7 +17,8 @@ export const cafeterias = [
     operator: '아이비푸드',
     url: `${BASE}/fixfirst.htm`,
     scrape: true,
-    // 업체(아이비푸드) 게시판에 다음 주 식단표 그림이 먼저 올라온다. 학교 페이지에 없는 날은 그 그림을 보여 준다.
+    // 업체(아이비푸드) 게시판에 다음 주 식단표 그림이 먼저 올라온다. 학교 페이지에 없는 날은 그 그림을
+    // Gemini 로 읽은 메뉴를 보여 주고, 읽기에 실패하면 그림을 그대로 보여 준다 (scripts/gemini.mjs).
     weekImage: true,
     cheonwon: {
       weekdays: [1, 2, 3, 4, 5, 6],
@@ -29,32 +30,6 @@ export const cafeterias = [
     times: { breakfast: '07:30-09:30', lunch: ['11:40-13:30', '11:40-13:00'], dinner: '17:00-19:00' },
     prices: { lunch: '6,000원', dinner: '6,000원' },
     location: '학생생활관 6호관 F동 지하1층',
-  },
-  {
-    id: 'dorm1',
-    name: '학생생활관 1호관',
-    operator: '쉐프스키스',
-    url: `${BASE}/fixmenu.htm`,
-    // 학교 페이지에 날짜별 메뉴가 없고, 업체 사이트(chefskiss.co.kr/morning)는 해외 접속이 막혀
-    // GitHub Actions 로는 못 읽는다. 사이트가 서울 리전 함수(api/dorm1.js)로 직접 읽고,
-    // 그게 실패할 때를 위해 manual/dorm1.txt 에 손으로 넣은 메뉴를 함께 쓴다.
-    scrape: false,
-    manual: 'manual/dorm1.txt',
-    cheonwon: {
-      weekdays: [0, 1, 2, 3, 4, 5],
-      hours: '일~금 07:30~09:30 (토요일·공휴일 휴무)',
-      price: '1,000원',
-      note: '메뉴는 쉐프스키스 홈페이지·인스타그램에 공지',
-    },
-    links: [
-      { label: '인스타그램', href: 'https://www.instagram.com/chefskiss_jnu/' },
-      { label: '홈페이지 메뉴', href: 'https://chefskiss.co.kr/morning' },
-    ],
-    closedOnHolidays: true,
-    hours: ['아침 07:30~09:30', '점심 11:00~14:00', '저녁 17:00~19:00'],
-    times: { breakfast: '07:30-09:30', lunch: '11:00-14:00', dinner: '17:00-19:00' },
-    prices: { lunch: '6,000원', dinner: '6,000원' },
-    location: '학생생활관 1호관 지하1층 GS25 안쪽',
   },
   {
     id: 'baekdu',

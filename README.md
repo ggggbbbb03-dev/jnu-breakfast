@@ -7,8 +7,7 @@
 
 | 식당 | 원본 | 천원의 아침밥 | 메뉴 수집 |
 | --- | --- | --- | --- |
-| 학생생활관 6호관 | [fixfirst.htm](https://www.jejunu.ac.kr/camp/stud/foodmenu/fixfirst.htm) + [아이비푸드 주간식단표](https://ibfood8.cafe24.com/default/02/01.php?com_board_id=5) | 월~토, 간편식·일반식 | 자동 (학교 페이지에 없는 날은 업체 식단표 그림) |
-| 학생생활관 1호관 | [chefskiss.co.kr/morning](https://chefskiss.co.kr/morning) | 일~금, 일반식·간편식 | 자동 (Vercel 서울 리전 함수, 점심·저녁 포함) + 예비로 직접 입력 |
+| 학생생활관 6호관 | [fixfirst.htm](https://www.jejunu.ac.kr/camp/stud/foodmenu/fixfirst.htm) + [아이비푸드 주간식단표](https://ibfood8.cafe24.com/default/02/01.php?com_board_id=5) | 월~토, 간편식·일반식 | 자동 (학교 페이지에 없는 날은 업체 식단표 그림을 AI로 읽은 메뉴) |
 | 백두관 | [firstfixmenu.htm](https://www.jejunu.ac.kr/camp/stud/foodmenu/firstfixmenu.htm) | 표기 없음 | 자동 |
 | 사라캠퍼스 | [secondfixmenu.htm](https://www.jejunu.ac.kr/camp/stud/foodmenu/secondfixmenu.htm) | 없음 | 자동 |
 
@@ -19,31 +18,25 @@
 
 6호관 운영 업체(아이비푸드)는 다음 주 식단표를 그 전 주 수·목요일에 그림으로 올리지만, 학교 페이지는 그 주가 돼야 바뀝니다.
 수집 작업이 최신 그림 한 장을 `public/data/dorm6-week.jpg` 로 받아 두고([`scripts/ibfood.mjs`](scripts/ibfood.mjs)),
-학교 페이지에 아직 없는 날에는 그 그림을 보여 줍니다. 그림 글자를 자동으로 읽으면 틀리기 쉬워 글자로 바꾸지는 않습니다.
+학교 페이지에 아직 없는 날에는 그 그림의 메뉴를 보여 줍니다.
 
-## 1호관 (쉐프스키스)
-
-쉐프스키스 사이트는 해외 접속이 막혀 GitHub Actions(미국)로는 읽을 수 없습니다.
-그래서 Vercel **서울 리전(icn1)** 에서 도는 [`api/dorm1.js`](api/dorm1.js)가 방문 시점에
-`/morning` 게시판의 최신 글을 읽어 표를 날짜별 메뉴로 바꿉니다. 결과는 CDN 에 3시간 캐시됩니다.
-
-- 점심·저녁은 `/foodcourt` 페이지에 붙어 있는 인스타그램 피드 글("2026년 10월 19일 점심메뉴입니다" …)을
-  [`api/dorm1-meals.js`](api/dorm1-meals.js)가 읽습니다. 매일 점심 무렵 한 번에 올라오므로 한국 시간 10~14시에는 10분, 그 외에는 1시간 캐시합니다.
-- 진단 모드: Vercel 환경 변수 `DEBUG_TOKEN` 을 정해 두면 `/api/dorm1?debug=<그 값>` 으로 어디서 막혔는지 볼 수 있습니다.
-  환경 변수가 없으면 진단 모드는 꺼져 있습니다 (아무나 캐시를 건너뛰어 쉐프스키스에 요청을 보내지 못하게).
-- 이 함수가 실패하면 [`manual/dorm1.txt`](manual/dorm1.txt) 에 손으로 넣은 메뉴를 씁니다.
-  게시글 내용을 그대로 붙여 넣어도 되지만, 간편식처럼 날짜 경계를 알 수 없는 표는
-  `10/20 (월)` 같은 날짜 줄 형식으로 정리해야 읽힙니다.
+- 그림 속 표는 Gemini 로 읽어 날짜·끼니(간편식/조식/중식/석식)별로 나눕니다 ([`scripts/gemini.mjs`](scripts/gemini.mjs)).
+  결과는 `menus.json` 의 `weekImage.read` 에 저장하고, 같은 그림은 다시 읽지 않습니다.
+- 읽은 요일 열에 적힌 날짜가 게시글 날짜로 계산한 주와 다르거나, 메뉴를 하나도 못 읽으면 버리고 그림을 그대로 보여 줍니다.
+- 화면에는 'AI로 읽은 메뉴'라고 적고 원본 그림 링크를 함께 둡니다 (틀릴 수 있음).
+- 설정: 저장소 **Settings → Secrets and variables → Actions** 에서
+  - Secret `GEMINI_API_KEY` — [Google AI Studio](https://aistudio.google.com/apikey) 에서 받은 키. 없으면 그림만 보여 줍니다.
+  - (선택) Variable `GEMINI_MODEL` — 모델 이름. 비우면 키로 쓸 수 있는 모델 중 가장 새 `gemini-N-flash` 를 고릅니다.
 
 ## 고장 알림
 
-수집 워크플로 마지막에 `npm run check` 가 돕니다. 학교 식단이 며칠째 갱신되지 않거나, 갱신 실패가 기록됐거나,
-1호관 서울 함수가 응답하지 않으면 실패하고, GitHub 가 저장소 주인에게 실패 메일을 보냅니다.
+수집 워크플로 마지막에 `npm run check` 가 돕니다. 학교 식단이 며칠째 갱신되지 않거나 갱신 실패가 기록되면
+실패하고, GitHub 가 저장소 주인에게 실패 메일을 보냅니다. 식단표 그림 읽기 실패는 그림으로 대신 보여 주므로 경고만 남깁니다.
 
 ## 공휴일
 
 [`scripts/holidays.mjs`](scripts/holidays.mjs) — 한국천문연구원 달력자료 기준. 임시공휴일이 생기면 추가해 주세요.
-1호관은 원본에 '공휴일 휴무'가 적혀 있어 공휴일에 휴무로 표시하고, 나머지 식당은 '운영 확인'으로 표시합니다.
+공휴일에는 식당마다 '운영 확인'으로 표시합니다.
 
 ## 헬스장
 
@@ -61,14 +54,11 @@
 ```
 scripts/parse.mjs        식단 표(#plannerWrap) → JSON
 scripts/scrape.mjs       학교 페이지를 받아 public/data/menus.json 생성
-scripts/manual.mjs       manual/*.txt (손으로 넣은 메뉴) → JSON
-scripts/chefskiss.mjs    쉐프스키스 게시판 → JSON (api/dorm1.js 에서 사용)
-api/dorm1.js             1호관 천원의 아침밥 함수 (서울 리전)
-api/dorm1-meals.js       1호관 점심·저녁 함수 (서울 리전)
+scripts/ibfood.mjs       6호관 업체 게시판 → 최신 주간식단표 그림
+scripts/gemini.mjs       주간식단표 그림 → 날짜·끼니별 메뉴 (Gemini)
 scripts/cafeterias.mjs   식당 목록·운영 정보
-manual/dorm1.txt         1호관 주간 메뉴 (직접 입력)
 public/                  정적 사이트 (Vercel 이 그대로 배포)
-.github/workflows/       하루 세 번 + manual/ 수정 시 수집, 메뉴가 바뀌었으면 커밋
+.github/workflows/       하루 세 번 수집, 메뉴가 바뀌었으면 커밋
 ```
 
 GitHub Actions 가 `menus.json` 을 커밋하면 Vercel 이 자동으로 다시 배포합니다.

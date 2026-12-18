@@ -512,55 +512,6 @@
       }
     },
     {
-      "id": "dorm1",
-      "name": "학생생활관 1호관",
-      "operator": "쉐프스키스",
-      "url": "https://www.jejunu.ac.kr/camp/stud/foodmenu/fixmenu.htm",
-      "cheonwon": {
-        "weekdays": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "hours": "일~금 07:30~09:30 (토요일·공휴일 휴무)",
-        "price": "1,000원",
-        "note": "메뉴는 쉐프스키스 홈페이지·인스타그램에 공지"
-      },
-      "links": [
-        {
-          "label": "인스타그램",
-          "href": "https://www.instagram.com/chefskiss_jnu/"
-        },
-        {
-          "label": "홈페이지 메뉴",
-          "href": "https://chefskiss.co.kr/morning"
-        }
-      ],
-      "closedOnHolidays": true,
-      "hours": [
-        "아침 07:30~09:30",
-        "점심 11:00~14:00",
-        "저녁 17:00~19:00"
-      ],
-      "times": {
-        "breakfast": "07:30-09:30",
-        "lunch": "11:00-14:00",
-        "dinner": "17:00-19:00"
-      },
-      "prices": {
-        "lunch": "6,000원",
-        "dinner": "6,000원"
-      },
-      "location": "학생생활관 1호관 지하1층 GS25 안쪽",
-      "days": [],
-      "updatedAt": null,
-      "error": null,
-      "manual": true
-    },
-    {
       "id": "baekdu",
       "name": "백두관",
       "operator": "생활협동조합",
