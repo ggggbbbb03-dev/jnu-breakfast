@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T02:40:53.971Z",
+  "generatedAt": "2026-12-22T08:46:16.006Z",
   "infoCheckedAt": "2026-10-19",
   "holidays": {
     "2026-12-25": "기독탄신일",
@@ -375,7 +375,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-22T02:38:34.192Z",
+      "updatedAt": "2026-12-22T08:46:12.863Z",
       "error": null,
       "weekImage": {
         "src": "data/dorm6-week.jpg?v=231",
@@ -387,8 +387,8 @@
         "postUrl": "https://ibfood8.cafe24.com/default/02/01.php?com_board_basic=read_form&com_board_idx=231&com_board_id=5",
         "read": {
           "idx": "231",
-          "at": "2026-12-22T02:38:35.372Z",
-          "error": "gemini-3.8-flash: HTTP 503 UNAVAILABLE / gemini-3.7-flash: HTTP 503 UNAVAILABLE"
+          "at": "2026-12-22T08:46:14.028Z",
+          "error": "HTTP 401 UNAUTHENTICATED"
         }
       }
     },
@@ -602,7 +602,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-22T02:40:52.109Z",
+      "updatedAt": "2026-12-22T08:46:14.496Z",
       "error": null
     },
     {
@@ -770,7 +770,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-22T02:40:53.971Z",
+      "updatedAt": "2026-12-22T08:46:16.006Z",
       "error": null
     }
   ]
