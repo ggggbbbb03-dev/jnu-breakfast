@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T00:36:35.773Z",
+  "generatedAt": "2026-12-27T08:43:19.537Z",
   "infoCheckedAt": "2026-10-19",
   "holidays": {
     "2026-12-25": "기독탄신일",
@@ -375,7 +375,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-27T00:36:33.313Z",
+      "updatedAt": "2026-12-27T08:43:16.388Z",
       "error": null,
       "weekImage": {
         "src": "data/dorm6-week.jpg?v=231",
@@ -602,7 +602,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-27T00:36:34.567Z",
+      "updatedAt": "2026-12-27T08:43:18.028Z",
       "error": null
     },
     {
@@ -626,18 +626,19 @@
       "location": "사라캠퍼스(교육대학)",
       "days": [
         {
-          "date": "2026-12-21",
+          "date": "2026-12-28",
           "weekday": "월",
           "meals": [
             {
               "name": "중식",
               "items": [
-                "보리밥",
-                "쇠고기미역국",
-                "오징어야채볶음&소면",
-                "아몬드쥐치채볶음",
-                "깻잎순겉절이",
-                "열무김치"
+                "흑미밥",
+                "콩나물김치국",
+                "고추장불고기",
+                "검은콩조림",
+                "아삭이고추된장무침",
+                "상추&쌈장",
+                "깍두기"
               ],
               "cheonwon": false,
               "limit": null,
@@ -645,91 +646,26 @@
             },
             {
               "name": "석식",
-              "items": [
-                "흑미밥",
-                "송송파된장국",
-                "돼지고기야채볶음",
-                "김말이튀김&소스",
-                "무생채",
-                "배추김치",
-                "요러브(복숭아맛)"
-              ],
+              "items": [],
               "cheonwon": false,
               "limit": null,
-              "closed": false
+              "closed": true,
+              "note": "운영 안함"
             }
           ]
         },
         {
-          "date": "2026-12-22",
+          "date": "2026-12-29",
           "weekday": "화",
           "meals": [
             {
               "name": "중식",
               "items": [
                 "현미밥",
-                "달걀파국",
-                "치킨까스&소스",
-                "떡갈비",
-                "매운콩나물무침",
-                "배추김치",
-                "야쿠르트"
-              ],
-              "cheonwon": false,
-              "limit": null,
-              "closed": false
-            },
-            {
-              "name": "석식",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "운영 안함"
-            }
-          ]
-        },
-        {
-          "date": "2026-12-23",
-          "weekday": "수",
-          "meals": [
-            {
-              "name": "중식",
-              "items": [
-                "흑미밥",
-                "배추된장국",
-                "돼지고기두루치기",
-                "종합어묵볶음",
-                "모듬야채샐러드&발사믹",
-                "석박지",
-                "콩도너츠"
-              ],
-              "cheonwon": false,
-              "limit": null,
-              "closed": false
-            },
-            {
-              "name": "석식",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "운영 안함"
-            }
-          ]
-        },
-        {
-          "date": "2026-12-24",
-          "weekday": "목",
-          "meals": [
-            {
-              "name": "중식",
-              "items": [
-                "현미밥",
-                "무된장국",
-                "닭반마리오븐구이&머스타드",
-                "꽈리멸치볶음",
-                "쫄면야채무침",
+                "팽이두부국",
+                "닭고기떡조림",
+                "감자꽈리조림",
+                "미역양파초무침",
                 "배추김치"
               ],
               "cheonwon": false,
@@ -747,7 +683,63 @@
           ]
         },
         {
-          "date": "2026-12-25",
+          "date": "2026-12-30",
+          "weekday": "수",
+          "meals": [
+            {
+              "name": "중식",
+              "items": [
+                "보리밥",
+                "쇠고기버섯된장찌개",
+                "가자미조림",
+                "숙주나물무침",
+                "부추양파겉절이",
+                "배추김치"
+              ],
+              "cheonwon": false,
+              "limit": null,
+              "closed": false
+            },
+            {
+              "name": "석식",
+              "items": [],
+              "cheonwon": false,
+              "limit": null,
+              "closed": true,
+              "note": "운영 안함"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "weekday": "목",
+          "meals": [
+            {
+              "name": "중식",
+              "items": [
+                "현미밥",
+                "닭개장",
+                "새우까스&칠리소스",
+                "미역줄기볶음",
+                "브로콜리무침",
+                "열무김치"
+              ],
+              "cheonwon": false,
+              "limit": null,
+              "closed": false
+            },
+            {
+              "name": "석식",
+              "items": [],
+              "cheonwon": false,
+              "limit": null,
+              "closed": true,
+              "note": "운영 안함"
+            }
+          ]
+        },
+        {
+          "date": "2027-01-01",
           "weekday": "금",
           "meals": [
             {
@@ -770,7 +762,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-27T00:36:35.773Z",
+      "updatedAt": "2026-12-27T08:43:19.536Z",
       "error": null
     }
   ]
