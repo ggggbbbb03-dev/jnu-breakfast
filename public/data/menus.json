@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T01:50:22.858Z",
+  "generatedAt": "2026-12-30T09:14:42.901Z",
   "infoCheckedAt": "2026-10-19",
   "holidays": {
     "2026-12-25": "기독탄신일",
@@ -454,19 +454,19 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-30T01:50:19.700Z",
+      "updatedAt": "2026-12-30T09:14:38.196Z",
       "error": null,
       "weekImage": {
-        "src": "data/dorm6-week.jpg?v=231",
-        "idx": "231",
-        "title": "제주대 학생생활관 6호관 식당 27년 1월 1주차 주간식단표",
-        "postedAt": "2026-12-21",
-        "start": "2026-12-28",
-        "end": "2027-01-03",
-        "postUrl": "https://ibfood8.cafe24.com/default/02/01.php?com_board_basic=read_form&com_board_idx=231&com_board_id=5",
+        "src": "data/dorm6-week.jpg?v=232",
+        "idx": "232",
+        "title": "제주대 학생생활관 6호관 식당 27년 1월 2주차 주간식단표",
+        "postedAt": "2026-12-30",
+        "start": "2027-01-04",
+        "end": "2027-01-10",
+        "postUrl": "https://ibfood8.cafe24.com/default/02/01.php?com_board_basic=read_form&com_board_idx=232&com_board_id=5",
         "read": {
-          "idx": "231",
-          "at": "2026-12-22T08:46:14.028Z",
+          "idx": "232",
+          "at": "2026-12-30T09:14:40.897Z",
           "error": "HTTP 401 UNAUTHENTICATED"
         }
       }
@@ -681,7 +681,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-30T01:50:21.359Z",
+      "updatedAt": "2026-12-30T09:14:41.361Z",
       "error": null
     },
     {
@@ -705,18 +705,75 @@
       "location": "사라캠퍼스(교육대학)",
       "days": [
         {
-          "date": "2026-12-28",
+          "date": "2027-01-04",
           "weekday": "월",
           "meals": [
             {
               "name": "중식",
               "items": [
+                "현미밥",
+                "사골떡만둣국",
+                "생선까스&타르타르소스",
+                "꽈리멸치볶음",
+                "미역양파초무침",
+                "배추김치",
+                "요러브"
+              ],
+              "cheonwon": false,
+              "limit": null,
+              "closed": false
+            },
+            {
+              "name": "석식",
+              "items": [],
+              "cheonwon": false,
+              "limit": null,
+              "closed": true,
+              "note": "운영 안함"
+            }
+          ]
+        },
+        {
+          "date": "2027-01-05",
+          "weekday": "화",
+          "meals": [
+            {
+              "name": "중식",
+              "items": [
                 "흑미밥",
-                "콩나물김치국",
-                "고추장불고기",
-                "검은콩조림",
-                "아삭이고추된장무침",
+                "무된장국",
+                "돼지고기두루치기",
+                "어묵채볶음",
+                "도라지무침",
                 "상추&쌈장",
+                "배추김치"
+              ],
+              "cheonwon": false,
+              "limit": null,
+              "closed": false
+            },
+            {
+              "name": "석식",
+              "items": [],
+              "cheonwon": false,
+              "limit": null,
+              "closed": true,
+              "note": "운영 안함"
+            }
+          ]
+        },
+        {
+          "date": "2027-01-06",
+          "weekday": "수",
+          "meals": [
+            {
+              "name": "중식",
+              "items": [
+                "보리밥",
+                "콩가루배추국",
+                "닭고구마조림",
+                "브로콜리연근흑임자샐러드",
+                "숙주나물무침",
                 "깍두기"
               ],
               "cheonwon": false,
@@ -734,74 +791,18 @@
           ]
         },
         {
-          "date": "2026-12-29",
-          "weekday": "화",
-          "meals": [
-            {
-              "name": "중식",
-              "items": [
-                "현미밥",
-                "팽이두부국",
-                "닭고기떡조림",
-                "감자꽈리조림",
-                "미역양파초무침",
-                "배추김치"
-              ],
-              "cheonwon": false,
-              "limit": null,
-              "closed": false
-            },
-            {
-              "name": "석식",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "운영 안함"
-            }
-          ]
-        },
-        {
-          "date": "2026-12-30",
-          "weekday": "수",
-          "meals": [
-            {
-              "name": "중식",
-              "items": [
-                "보리밥",
-                "쇠고기버섯된장찌개",
-                "가자미조림",
-                "숙주나물무침",
-                "부추양파겉절이",
-                "배추김치"
-              ],
-              "cheonwon": false,
-              "limit": null,
-              "closed": false
-            },
-            {
-              "name": "석식",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "운영 안함"
-            }
-          ]
-        },
-        {
-          "date": "2026-12-31",
+          "date": "2027-01-07",
           "weekday": "목",
           "meals": [
             {
               "name": "중식",
               "items": [
-                "현미밥",
-                "닭개장",
-                "새우까스&칠리소스",
-                "미역줄기볶음",
-                "브로콜리무침",
-                "열무김치"
+                "흑미밥",
+                "북어달걀국",
+                "꿔바로우칠리소스",
+                "알감자버터구이",
+                "아몬드쥐치채볶음",
+                "배추김치"
               ],
               "cheonwon": false,
               "limit": null,
@@ -818,13 +819,18 @@
           ]
         },
         {
-          "date": "2027-01-01",
+          "date": "2027-01-08",
           "weekday": "금",
           "meals": [
             {
               "name": "중식",
               "items": [
-                "크리스마스"
+                "현미밥",
+                "쇠고기무국",
+                "제육두부김치",
+                "순대찜&양념소금",
+                "모듬야채샐러드(수경재배)&오리엔탈",
+                "열무김치"
               ],
               "cheonwon": false,
               "limit": null,
@@ -841,7 +847,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-30T01:50:22.858Z",
+      "updatedAt": "2026-12-30T09:14:42.900Z",
       "error": null
     }
   ]
