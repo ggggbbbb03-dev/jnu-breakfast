@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T09:25:33.201Z",
+  "generatedAt": "2026-12-30T01:50:22.858Z",
   "infoCheckedAt": "2026-10-19",
   "holidays": {
     "2026-12-25": "기독탄신일",
@@ -68,7 +68,7 @@
       "location": "학생생활관 6호관 F동 지하1층",
       "days": [
         {
-          "date": "2026-12-21",
+          "date": "2026-12-28",
           "weekday": "월",
           "meals": [
             {
@@ -85,11 +85,11 @@
               "name": "조식(일반식)",
               "items": [
                 "백미밥",
-                "돈순두부찌개",
-                "오징어까스*타르타르s",
-                "볼어묵감자조림",
-                "배추김치",
-                "그린샐러드&드레싱",
+                "돼지고기김치찌개",
+                "미니돈까스*케첩",
+                "감자채볶음",
+                "땡초멸치볶음",
+                "누룽지",
                 "식빵&잼",
                 "시리얼&우유"
               ],
@@ -100,13 +100,13 @@
             {
               "name": "중식",
               "items": [
-                "흑돈폭찹스테이크",
-                "크림스프",
-                "추가밥",
-                "샐러드파스타",
-                "수제마늘빵",
-                "배추김치",
-                "자몽주스"
+                "★",
+                "매콤제육덮밥",
+                "시래기된장국",
+                "계란후라이",
+                "타코야끼",
+                "무생채",
+                "배추김치"
               ],
               "cheonwon": false,
               "limit": null,
@@ -116,11 +116,11 @@
               "name": "석식",
               "items": [
                 "백미밥",
-                "해물짬뽕만두국",
-                "김치피자탕수육",
-                "짜장떡볶이",
-                "단무지",
-                "요구르트",
+                "맑은미역국",
+                "해물등뼈찜",
+                "새송이햄볶음",
+                "간장깻잎지",
+                "깍두기",
                 "그린샐러드&드레싱"
               ],
               "cheonwon": false,
@@ -130,7 +130,7 @@
           ]
         },
         {
-          "date": "2026-12-22",
+          "date": "2026-12-29",
           "weekday": "화",
           "meals": [
             {
@@ -147,10 +147,234 @@
               "name": "조식(일반식)",
               "items": [
                 "백미밥",
-                "청양콩나물국",
-                "묵은지두루치기",
-                "야채계란찜",
-                "브로콜리*초장",
+                "팽이된장국",
+                "닭볶음탕",
+                "어묵잡채",
+                "브로콜리흑임자무침",
+                "배추김치",
+                "프렌치토스트",
+                "오렌지주스"
+              ],
+              "cheonwon": false,
+              "limit": null,
+              "closed": false
+            },
+            {
+              "name": "중식",
+              "items": [
+                "★",
+                "돈코츠라멘",
+                "추가밥",
+                "맛쵸킹만두",
+                "도라지오이생채",
+                "배추김치",
+                "그린샐러드&드레싱"
+              ],
+              "cheonwon": false,
+              "limit": null,
+              "closed": false
+            },
+            {
+              "name": "석식",
+              "items": [
+                "백미밥",
+                "황태두부국",
+                "오(징어)순(대)두루치기",
+                "고구마맛탕",
+                "마늘쫑고추장무침",
+                "배추김치",
+                "그린샐러드&드레싱"
+              ],
+              "cheonwon": false,
+              "limit": null,
+              "closed": false
+            }
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "weekday": "수",
+          "meals": [
+            {
+              "name": "조식(간편식)",
+              "items": [
+                "미운영",
+                "(일반식만운영-6,000원)"
+              ],
+              "cheonwon": false,
+              "limit": null,
+              "closed": false
+            },
+            {
+              "name": "조식(일반식)",
+              "items": [
+                "표고콩나물밥*양념장",
+                "사골떡만둣국",
+                "봉용불고기(파절이불고기)",
+                "도토리묵*양념장",
+                "배추김치",
+                "그린샐러드&드레싱",
+                "식빵&잼",
+                "시리얼&우유"
+              ],
+              "cheonwon": false,
+              "limit": null,
+              "closed": false
+            },
+            {
+              "name": "중식",
+              "items": [
+                "★",
+                "얼큰크림짬뽕",
+                "추가밥",
+                "마늘쏘이흑돈탕수육",
+                "단무지",
+                "배추김치",
+                "그린샐러드&드레싱"
+              ],
+              "cheonwon": false,
+              "limit": null,
+              "closed": false
+            },
+            {
+              "name": "석식",
+              "items": [
+                "★",
+                "김밥볶음밥",
+                "유부장국",
+                "치킨난반*에그타르타르s",
+                "불고기토핑떡볶이",
+                "오이지무침",
+                "배추김치"
+              ],
+              "cheonwon": false,
+              "limit": null,
+              "closed": false
+            }
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "weekday": "목",
+          "meals": [
+            {
+              "name": "조식(간편식)",
+              "items": [
+                "미운영",
+                "(일반식만운영-6,000원)"
+              ],
+              "cheonwon": false,
+              "limit": null,
+              "closed": false
+            },
+            {
+              "name": "조식(일반식)",
+              "items": [
+                "백미밥",
+                "바지락순두부찌개",
+                "흑돈고사리돈육볶음",
+                "양배추쌈*보리쌈장",
+                "숙주나물",
+                "깍두기",
+                "바나나",
+                "식빵&잼"
+              ],
+              "cheonwon": false,
+              "limit": null,
+              "closed": false
+            },
+            {
+              "name": "중식",
+              "items": [
+                "김치볶음밥",
+                "우동장국",
+                "생선까스*타르타르s",
+                "땡초불고기파스타",
+                "단호박샐러드",
+                "깍두기",
+                "청포도주스"
+              ],
+              "cheonwon": false,
+              "limit": null,
+              "closed": false
+            },
+            {
+              "name": "석식",
+              "items": [
+                "백미밥",
+                "계란파국",
+                "사천짜장닭갈비",
+                "마파두부",
+                "청경채겉절이",
+                "깍두기",
+                "그린샐러드&드레싱"
+              ],
+              "cheonwon": false,
+              "limit": null,
+              "closed": false
+            }
+          ]
+        },
+        {
+          "date": "2027-01-01",
+          "weekday": "금",
+          "meals": [
+            {
+              "name": "조식(간편식)",
+              "items": [],
+              "cheonwon": false,
+              "limit": null,
+              "closed": true,
+              "note": "미운영(신정)"
+            },
+            {
+              "name": "조식(일반식)",
+              "items": [],
+              "cheonwon": false,
+              "limit": null,
+              "closed": true,
+              "note": "미운영(신정)"
+            },
+            {
+              "name": "중식",
+              "items": [],
+              "cheonwon": false,
+              "limit": null,
+              "closed": true,
+              "note": "미운영(신정)"
+            },
+            {
+              "name": "석식",
+              "items": [],
+              "cheonwon": false,
+              "limit": null,
+              "closed": true,
+              "note": "미운영(신정)"
+            }
+          ]
+        },
+        {
+          "date": "2027-01-02",
+          "weekday": "토",
+          "meals": [
+            {
+              "name": "조식(간편식)",
+              "items": [
+                "미운영",
+                "(일반식만운영-6,000원)"
+              ],
+              "cheonwon": false,
+              "limit": null,
+              "closed": false
+            },
+            {
+              "name": "조식(일반식)",
+              "items": [
+                "백미밥",
+                "근대수제비된장국",
+                "미트볼라따뚜이",
+                "맛살계란찜",
+                "배추김치",
                 "그린샐러드&드레싱",
                 "식빵&잼",
                 "시리얼&우유"
@@ -163,11 +387,11 @@
               "name": "중식",
               "items": [
                 "백미밥",
-                "맑은미역국",
-                "고추장로제찜닭",
-                "깻잎감자채전",
-                "고추양파지",
-                "배추김치",
+                "닭개장",
+                "크리미어니언탕수육",
+                "들기름유부메밀면",
+                "유채나물",
+                "깍두기",
                 "그린샐러드&드레싱"
               ],
               "cheonwon": false,
@@ -176,168 +400,23 @@
             },
             {
               "name": "석식",
-              "items": [],
+              "items": [
+                "백미밥",
+                "열무된장국",
+                "돼지불고기",
+                "고추잡채만두속어묵*머스타드s",
+                "탕평채",
+                "배추김치",
+                "그린샐러드&드레싱"
+              ],
               "cheonwon": false,
               "limit": null,
-              "closed": true,
-              "note": "미운영"
+              "closed": false
             }
           ]
         },
         {
-          "date": "2026-12-23",
-          "weekday": "수",
-          "meals": [
-            {
-              "name": "조식(간편식)",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "미운영"
-            },
-            {
-              "name": "조식(일반식)",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "미운영"
-            },
-            {
-              "name": "중식",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "미운영"
-            },
-            {
-              "name": "석식",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "미운영"
-            }
-          ]
-        },
-        {
-          "date": "2026-12-24",
-          "weekday": "목",
-          "meals": [
-            {
-              "name": "조식(간편식)",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "미운영"
-            },
-            {
-              "name": "조식(일반식)",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "미운영"
-            },
-            {
-              "name": "중식",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "미운영"
-            },
-            {
-              "name": "석식",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "미운영"
-            }
-          ]
-        },
-        {
-          "date": "2026-12-25",
-          "weekday": "금",
-          "meals": [
-            {
-              "name": "조식(간편식)",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "미운영"
-            },
-            {
-              "name": "조식(일반식)",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "미운영"
-            },
-            {
-              "name": "중식",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "미운영"
-            },
-            {
-              "name": "석식",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "미운영"
-            }
-          ]
-        },
-        {
-          "date": "2026-12-26",
-          "weekday": "토",
-          "meals": [
-            {
-              "name": "조식(간편식)",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "미운영"
-            },
-            {
-              "name": "조식(일반식)",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "미운영"
-            },
-            {
-              "name": "중식",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "미운영"
-            },
-            {
-              "name": "석식",
-              "items": [],
-              "cheonwon": false,
-              "limit": null,
-              "closed": true,
-              "note": "미운영"
-            }
-          ]
-        },
-        {
-          "date": "2026-12-27",
+          "date": "2027-01-03",
           "weekday": "일",
           "meals": [
             {
@@ -375,7 +454,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-29T09:25:30.118Z",
+      "updatedAt": "2026-12-30T01:50:19.700Z",
       "error": null,
       "weekImage": {
         "src": "data/dorm6-week.jpg?v=231",
@@ -602,7 +681,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-29T09:25:31.731Z",
+      "updatedAt": "2026-12-30T01:50:21.359Z",
       "error": null
     },
     {
@@ -762,7 +841,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-29T09:25:33.201Z",
+      "updatedAt": "2026-12-30T01:50:22.858Z",
       "error": null
     }
   ]
