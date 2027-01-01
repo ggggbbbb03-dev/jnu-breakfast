@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T15:14:02.835Z",
+  "generatedAt": "2027-01-01T01:51:55.320Z",
   "infoCheckedAt": "2026-10-19",
   "holidays": {
     "2026-12-25": "기독탄신일",
@@ -454,7 +454,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-31T15:13:59.640Z",
+      "updatedAt": "2027-01-01T01:51:52.687Z",
       "error": null,
       "weekImage": {
         "src": "data/dorm6-week.jpg?v=232",
@@ -681,7 +681,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-31T15:14:01.548Z",
+      "updatedAt": "2027-01-01T01:51:54.143Z",
       "error": null
     },
     {
@@ -848,7 +848,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-31T15:14:02.835Z",
+      "updatedAt": "2027-01-01T01:51:55.320Z",
       "error": null
     }
   ]
